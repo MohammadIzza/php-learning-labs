@@ -1,0 +1,49 @@
+digraph {
+	rankdir=LR
+	User [label="User
+id_user
+email
+password
+role" shape=record]
+	Produk [label="Produk
+id_produk
+nama
+harga
+stok
+kategori
+deskripsi" shape=record]
+	Keranjang [label="Keranjang
+id_keranjang
+id_user
+id_produk
+qty" shape=record]
+	Pesanan [label="Pesanan
+id_pesanan
+id_user
+tanggal
+status
+total" shape=record]
+	Pembayaran [label="Pembayaran
+id_pembayaran
+id_pesanan
+metode
+status
+waktu" shape=record]
+	Ulasan [label="Ulasan
+id_ulasan
+id_user
+id_produk
+komentar
+rating" shape=record]
+	Laporan [label="Laporan
+id_laporan
+periode
+total_penjualan" shape=record]
+	User -> Pesanan [label="1:M"]
+	User -> Ulasan [label="1:M"]
+	Pesanan -> Produk [label="M:M"]
+	Pesanan -> Pembayaran [label="1:1"]
+	User -> Keranjang [label="1:M"]
+	Produk -> Keranjang [label="1:M"]
+	User -> Laporan [label="1:M"]
+}
